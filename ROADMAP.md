@@ -20,6 +20,8 @@ At the end of this stage, unchanged Arduino sketches run on a computer against a
 - Add simulated wheel encoders and a PID loop for speed and for the angle of the phone mount. The mount reaches a target angle within 1 degree, also after a step in the load.
 - Add a web control page with a 3D view of the body from the STL files, driven by the simulator. Playwright scripts drive a recorded route in place of the Android app, and the simulated position matches the expected log.
 - Record a drive with its commands and simulated sensor values, and replay it. Two replays of the same record give identical files.
+- Add an independent reference model of the command parser in `SerialHandler`. Feed the parser and the model the same command streams, with dropped, duplicated and corrupted bytes, from a fixed seed. The parser and the model must give the same result for every stream.
+- Add a control-handoff protocol so that parents and grandparents can share one mount from more than one device. A controller holds a lease, and a higher priority can take over. Test it in a simulated network that drops and delays messages, from a fixed seed. Two controllers must never be active at the same time, and the mount must always stop after the link is lost.
 
 The later months use this simulator for their tests before I run the code on the real robot.
 
