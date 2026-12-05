@@ -8,6 +8,21 @@ The project has an Arduino library that reads text commands from the serial port
 
 Some points are still open. The project drives one motor only. The Arduino does not answer GET commands. The app shows no replies. There is no control over a network yet. There are no tests.
 
+## Simulator stage
+
+I do this stage first, so I can develop and test the code on a computer with no Arduino, no motor and no phone connected.
+
+At the end of this stage, unchanged Arduino sketches run on a computer against a simulated board, driver and motors, and tests check each part.
+
+- Add mock input and output lines, PWM output, timers and a serial port, so the three sketches compile on Linux. Each sketch must replay recorded serial sessions with exactly the same output as the recording.
+- Add a model of the L298N driver, the DC motor and the gear train, with the gear ratio from the STL files. The step response and the stall current must be within 2% of the closed-form solution.
+- Finish the protocol from Month 1 in the simulator. The simulator covers two motors, GET replies, OK or error codes, a servo, and a stop when no command arrives within a set time. 10,000 random command streams must give no lost sync, no crash and no motor that runs after that time.
+- Add simulated wheel encoders and a PID loop for speed and for the angle of the phone mount. The mount reaches a target angle within 1 degree, also after a step in the load.
+- Add a web control page with a 3D view of the body from the STL files, driven by the simulator. Playwright scripts drive a recorded route in place of the Android app, and the simulated position matches the expected log.
+- Record a drive with its commands and simulated sensor values, and replay it. Two replays of the same record give identical files.
+
+The later months use this simulator for their tests before I run the code on the real robot.
+
 ## Month 1. Finish the protocol on the Arduino
 
 At the end of this month, the library does all that the protocol document describes.
